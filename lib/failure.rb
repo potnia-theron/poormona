@@ -13,7 +13,12 @@ class Failure
     false
   end
 
-  def ===(other)
-    other.is_a?(Failure)
+  # TODO: only return requested keys
+  def deconstruct_keys(keys)
+    to_h
+  end
+
+  def to_h
+    {error: error}
   end
 end
