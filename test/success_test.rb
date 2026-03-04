@@ -4,15 +4,16 @@ class SuccessTestSubclass < Success; end
 
 class SuccessTest < Minitest::Test
   def test_success
-    result = Success.new("payload")
+    result = Success.new("big payload")
     assert result.success?
     refute result.failure?
 
     success = case result
-    in Success then true
+    in Success[payload: payload] then true
     else false
     end
     assert success
+    assert_equal "big payload", payload
   end
 
   def test_subclass_success

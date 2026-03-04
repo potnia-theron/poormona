@@ -12,4 +12,9 @@ class Success
   def success?
     true
   end
+
+  # TODO: only return requested keys
+  def deconstruct_keys(keys)
+    {payload: payload}
+  end
 end
