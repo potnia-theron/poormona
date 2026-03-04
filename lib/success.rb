@@ -1,4 +1,6 @@
 class Success
+  DECONSTRUCTABLE_KEYS = [:payload].freeze
+
   def initialize(payload)
     @payload = payload
   end
@@ -13,8 +15,10 @@ class Success
     true
   end
 
-  # TODO: only return requested keys
+  # https://alchemists.io/articles/ruby_pattern_matching#_classes
   def deconstruct_keys(keys)
-    {payload: payload}
+    to_h.slice(*(keys ? DECONSTRUCTABLE_KEYS.intersection(keys) : DECONSTRUCTABLE_KEYS))
   end
+
+  def to_h = {payload:}
 end

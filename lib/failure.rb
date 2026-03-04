@@ -1,4 +1,6 @@
 class Failure
+  DECONSTRUCTABLE_KEYS = [:error].freeze
+
   def initialize(error)
     @error = error
   end
@@ -13,12 +15,10 @@ class Failure
     false
   end
 
-  # TODO: only return requested keys
+  # https://alchemists.io/articles/ruby_pattern_matching#_classes
   def deconstruct_keys(keys)
-    to_h
+    to_h.slice(*(keys ? DECONSTRUCTABLE_KEYS.intersection(keys) : DECONSTRUCTABLE_KEYS))
   end
 
-  def to_h
-    {error: error}
-  end
+  def to_h = {error:}
 end
